@@ -17,7 +17,7 @@
     "docx": "^9.0.0"
   },
   "devDependencies": {
-    "electron": "^38.0.0",
+    "electron": "^44.7.2",
     "electron-builder": "^26.0.0"
   },
   "build": {
@@ -50,6 +50,7 @@
     }
   },
   "allowScripts": {
-    "electron@38.8.6": true
+    "electron@38.8.6": true,
+    "electron-winstaller@5.4.0": true
   }
 }
