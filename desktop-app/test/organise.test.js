@@ -22,7 +22,7 @@ test('new numbered project gets job number, nested folders and renamed template'
   assert.strictEqual(res.folderName, 'J-0043 Spring');
   assert.strictEqual(res.usedNumber, 43);
   assert.ok(fs.existsSync(path.join(res.projectPath, 'Export', 'Print')));
-  assert.strictEqual(fs.readFileSync(path.join(res.projectPath, 'Export', 'Web', 'J-0043 Spring.indd'), 'utf8'), 'template');
+  assert.strictEqual(fs.readFileSync(path.join(res.projectPath, 'Export', 'Web', 'J-0043 Spring v01.indd'), 'utf8'), 'template');
   assert.ok(fs.existsSync(path.join(res.projectPath, 'J-0043 Spring_brief.docx')));
 });
 

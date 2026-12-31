@@ -50,7 +50,7 @@ def create_project_folders():
         project_folder = 'design_projects'
     elif choice == '2':
         project_type = 'work'
-        project_folder = r'work_projects\Dove Technology'
+        project_folder = 'work_projects'
     elif choice == '3':
         project_type = 'video'
         project_folder = 'video_projects'

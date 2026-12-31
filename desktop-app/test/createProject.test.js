@@ -12,7 +12,7 @@ const work = defaults.projectTypes.find((t) => t.id === 'work');
 test('creates nested location, subfolders and a valid docx brief', async () => {
   const base = tmp();
   const res = await createProject({ basePath: base, projectType: work, projectName: 'Spring Campaign' });
-  assert.strictEqual(res.projectPath, path.join(base, 'work_projects', 'Dove Technology', 'Spring Campaign'));
+  assert.strictEqual(res.projectPath, path.join(base, 'work_projects', 'Spring Campaign'));
   for (const s of work.subfolders) assert.ok(fs.statSync(path.join(res.projectPath, s)).isDirectory());
   const buf = fs.readFileSync(path.join(res.projectPath, 'Spring Campaign_brief.docx'));
   assert.strictEqual(buf.subarray(0, 2).toString(), 'PK'); // docx is a zip

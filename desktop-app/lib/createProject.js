@@ -101,6 +101,22 @@ async function buildBrief(title, typeName) {
   return Packer.toBuffer(doc);
 }
 
+// Where finished-with versions go. Folder Tidy's Versions tool uses the same name, next to the
+// file it keeps, so the two apps share the same folders.
+const OLD_VERSIONS = 'Old versions';
+const VERSIONED_FOLDERS = ['export', 'project files'];
+
+// The folders that get an "Old versions" folder: Export and Project Files (and any
+// folders listed inside them, like Export/Web), plus anywhere a template lands. The renderer has a copy of this for the preview, so change both.
+function versionedFolders(type) {
+  const dirs = [
+    ...type.subfolders.filter((s) => VERSIONED_FOLDERS.includes(splitRel(s)[0]?.toLowerCase())),
+    ...(type.templates || []).filter((t) => !t.asBrief).map((t) => t.dest || ''),
+  ];
+  const seen = new Set();
+  return dirs.map((d) => splitRel(d).join('/')).filter((d) => !seen.has(d.toLowerCase()) && seen.add(d.toLowerCase()));
+}
+
 // Adds any missing subfolders, brief and (for new projects) template files.
 // Returns everything it created so a conversion can be undone.
 async function ensureStructure(projectPath, type, folderName, { withTemplates = false } = {}) {
@@ -124,6 +140,10 @@ async function ensureStructure(projectPath, type, folderName, { withTemplates = 
 
   for (const sub of type.subfolders) mkdirTracked(sub);
 
+  // Only new projects get these. Older ones keep the layout they have.
+  const versions = withTemplates && type.versions;
+  if (versions) for (const dir of versionedFolders(type)) mkdirTracked(path.join(dir, OLD_VERSIONS));
+
   const templates = withTemplates ? type.templates || [] : [];
   if (type.createBrief && !hasBrief(projectPath)) {
     const dest = path.join(projectPath, `${folderName}_brief.docx`);
@@ -145,9 +165,10 @@ async function ensureStructure(projectPath, type, folderName, { withTemplates = 
     }
     const dir = mkdirTracked(t.dest);
     const ext = path.extname(t.source);
-    let dest = path.join(dir, `${folderName}${ext}`);
+    const v = versions ? ' v01' : '';
+    let dest = path.join(dir, `${folderName}${v}${ext}`);
     // Two templates with the same extension: keep the template's name too.
-    if (fs.existsSync(dest)) dest = path.join(dir, `${folderName} ${path.basename(t.source, ext)}${ext}`);
+    if (fs.existsSync(dest)) dest = path.join(dir, `${folderName} ${path.basename(t.source, ext)}${v}${ext}`);
     if (fs.existsSync(dest)) continue;
     writeTracked(dest, (d) => fs.copyFileSync(t.source, d));
   }
@@ -196,4 +217,5 @@ module.exports = {
   validateName,
   validateLocation,
   validateRelPath,
+  versionedFolders,
 };

@@ -18,6 +18,7 @@ The app isn't code-signed, so Windows may show "Windows protected your PC". Clic
 - **Job numbers** like `J-0043 Spring Campaign` from one shared counter
 - **Live preview** of the folder tree before anything is created
 - **Template files** copied into each new project and renamed to match it
+- **Set up for versions**: new projects get `Old versions` folders and template files that start at `v01`
 - **Organise existing projects**: add job numbers and missing folders to older projects, with undo
 - **Recent projects** list and a warning if the project already exists
 - Light and dark mode, Windows 11 Mica window

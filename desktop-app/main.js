@@ -29,6 +29,7 @@ function loadSettings() {
     t.color ||= d?.color || PALETTE[i % PALETTE.length];
     t.icon ||= d?.icon || 'folder';
     t.numbered ??= true;
+    t.versions ??= true;
     t.templates ??= [];
   });
   settings.recent = (settings.recent || []).filter((r) => fs.existsSync(r.path));
