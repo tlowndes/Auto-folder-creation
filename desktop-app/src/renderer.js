@@ -83,6 +83,16 @@ function refreshCheck() {
   }, 120);
 }
 
+// Mirrors versionedFolders in lib/createProject.js, so the preview shows the same folders.
+function versionedFolders(type) {
+  const dirs = [
+    ...type.subfolders.filter((s) => ['export', 'project files'].includes(splitRel(s)[0]?.toLowerCase())),
+    ...type.templates.filter((t) => !t.asBrief).map((t) => t.dest || ''),
+  ];
+  const seen = new Set();
+  return dirs.map((d) => splitRel(d).join('/')).filter((d) => !seen.has(d.toLowerCase()) && seen.add(d.toLowerCase()));
+}
+
 // Builds a nested tree from "Export/Web" style subfolder paths.
 function buildTree(type, folderName, withTemplates) {
   const root = { children: new Map(), files: [] };
@@ -96,8 +106,11 @@ function buildTree(type, folderName, withTemplates) {
   };
   type.subfolders.forEach((s) => nodeAt(s));
   const templates = withTemplates ? type.templates : [];
+  const versions = withTemplates && type.versions;
+  if (versions) versionedFolders(type).forEach((d) => nodeAt(`${d}/Old versions`));
+  const v = versions ? ' v01' : '';
   for (const t of templates) {
-    if (!t.asBrief) nodeAt(t.dest).files.push({ name: `${folderName}${extname(t.source)}`, template: true });
+    if (!t.asBrief) nodeAt(t.dest).files.push({ name: `${folderName}${v}${extname(t.source)}`, template: true });
   }
   if (type.createBrief) {
     root.files.push({ name: `${folderName}_brief.docx`, template: templates.some((t) => t.asBrief) });
@@ -273,7 +286,7 @@ function renderSettingsNav() {
     const n = settings.projectTypes.length;
     const t = {
       id: `type-${Date.now()}`, name: 'New type', location: '', subfolders: ['Project Files'], createBrief: true,
-      numbered: true, templates: [], color: TYPE_COLORS[n % TYPE_COLORS.length], icon: 'folder',
+      numbered: true, versions: true, templates: [], color: TYPE_COLORS[n % TYPE_COLORS.length], icon: 'folder',
     };
     settings.projectTypes.push(t);
     settingsPage = t.id;
@@ -426,12 +439,13 @@ function renderTypePage(d, t) {
   opts.append(
     checkbox('Add a job number', t.numbered, (v) => (t.numbered = v)),
     checkbox('Create a Word brief', t.createBrief, (v) => { t.createBrief = v; renderSettings(); }),
+    checkbox('Set up for versions', t.versions, (v) => { t.versions = v; renderSettings(); }),
   );
-  grid.append(field('Options', opts));
+  grid.append(field('Options', opts, { help: 'Set up for versions adds an Old versions folder to Export and Project Files, and starts template files at v01. New projects only.' }));
 
   grid.append(field('Template files', renderTemplates(t), {
     wide: true,
-    help: 'Copied into every new project and renamed to the project name.',
+    help: `Copied into every new project and renamed to the project name${t.versions ? ', ending in v01' : ''}.`,
   }));
   d.append(grid);
 

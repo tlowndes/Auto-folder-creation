@@ -1,7 +1,7 @@
 {
   "name": "auto-folder-creator",
   "productName": "Auto Folder Creator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Create project folder structures from templates",
   "main": "main.js",
   "author": "Tom Lowndes",

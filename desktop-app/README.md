@@ -7,6 +7,7 @@ Desktop version of `folder.py`. Pick a project type, type a name, and it creates
 - **Job numbers**: every project gets a number like `J-0043 Spring Campaign` from one shared counter (prefix, digits and next number in Settings → Job numbers; can be turned off per type).
 - **Organise existing** (folder icon, top right): lists project folders without a job number, numbers them oldest-first, adds missing subfolders and brief. Files inside are never moved. **Undo last conversion** restores the old names.
 - **Template files** per type, copied into new projects and renamed to the project name. A `.docx` template can replace the generated brief.
+- **Set up for versions** (per type, on by default): new projects get an `Old versions` folder inside `Export` and `Project Files`, and template files start at `v01`, e.g. `J-0043 Spring Campaign v01.psd`. Folder Tidy's Versions tool uses the same folder name. Existing projects aren't changed.
 - **Nested subfolders**: `Export/Web` creates `Web` inside `Export`.
 - **Recent projects** list, and a warning when a project with that name already exists.
 - Shortcuts: `Ctrl+1`–`Ctrl+9` pick a type, `Enter` creates, `Esc` goes back.
